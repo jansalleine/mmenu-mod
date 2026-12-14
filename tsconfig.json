@@ -1,0 +1,13 @@
+{
+    "include": [
+        "src/typescript/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules"
+    ],
+    "compilerOptions": {
+        "target": "es5",
+        "outDir": "./build",
+        "skipLibCheck": true
+    }
+}
