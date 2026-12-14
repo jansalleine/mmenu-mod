@@ -1,4 +1,4 @@
-/**	Options for the navigation. */
+/** Options for the navigation. */
 interface mmNavigationOptions {
     /** The class for selected listitems. */
     selectedClass?: string;
@@ -11,9 +11,12 @@ interface mmNavigationOptions {
 
     /** The title for the menu. */
     title?: string;
+
+    /** use wurstfingerMode */
+    wurstfingerMode?: boolean;
 }
 
-/**	Options for the offcanvas drawer. */
+/** Options for the offcanvas drawer. */
 interface mmOffcanvasOptions {
     /** The position of the drawer. */
     position?: 'left' | 'right';

@@ -23,6 +23,8 @@ export default class MmSlidingPanelsNavigation {
     /** The class for selected menu items. */
     selectedClass: string;
 
+    wurstfingerMode: boolean;
+
     /**
      * Class for navigating in a mobile menu.
      *
@@ -31,18 +33,21 @@ export default class MmSlidingPanelsNavigation {
      * @param {string}      selectedClass   The class for selected listitems.
      * @param {boolean}     slidingSubmenus Whether or not to use sliding submenus.
      * @param {string}      theme           The color scheme for the menu.
+     * @param {boolean}     wurstfingerMode Whether or not to use sliding submenus.
      */
     constructor(
         node: HTMLElement,
         title: string,
         selectedClass: string,
         slidingSubmenus: boolean,
-        theme: 'light' | 'dark'
+        theme: 'light' | 'dark',
+        wurstfingerMode: boolean
     ) {
         this.node = node;
         this.title = title;
         this.slidingSubmenus = slidingSubmenus;
         this.selectedClass = selectedClass;
+        this.wurstfingerMode = wurstfingerMode;
 
         //  Add classname.
         this.node.classList.add(prefix);
@@ -171,7 +176,7 @@ export default class MmSlidingPanelsNavigation {
          * @return  {boolean}       handled Whether or not the event was handled.
          */
         const clickAnchor = (target: HTMLElement): boolean => {
-            if (target.matches('a')) {
+            if (target.matches('a') && !(this.wurstfingerMode)) {
                 return true;
             }
             return false;

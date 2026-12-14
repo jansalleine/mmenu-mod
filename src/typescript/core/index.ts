@@ -47,6 +47,7 @@ export default class MmenuLight {
                 selectedClass = 'Selected',
                 slidingSubmenus = true,
                 theme = 'light',
+                wurstfingerMode = false,
             } = options;
 
             this.navigator = new MmSlidingPanelsNavigation(
@@ -54,7 +55,8 @@ export default class MmenuLight {
                 title,
                 selectedClass,
                 slidingSubmenus,
-                theme
+                theme,
+                wurstfingerMode
             );
 
             //  En-/disable
