@@ -21,10 +21,10 @@ export default class MmOffCanvasDrawer {
     /**
      * Class for off-canvas drawer.
      *
-     * @param {HTMLElement} [node]          The element to put in the drawer.
+     * @param {Array}       [nodes]         Elements to put in the drawer.
      * @param {String}      [position=left] The position of the drawer, can be "left" or "right".
      */
-    constructor(node: HTMLElement, position: 'left' | 'right') {
+    constructor(nodes: Array<any>, position: 'left' | 'right') {
         //  Create the wrapper.
         this.wrapper = document.createElement('div');
         this.wrapper.classList.add(`${prefix}`);
@@ -43,8 +43,10 @@ export default class MmOffCanvasDrawer {
         //  Add the nodes to the <body>.
         document.body.append(this.wrapper);
 
-        if (node) {
-            this.content.append(node);
+        if (nodes) {
+            nodes.forEach(
+                (elem) => { this.content.append(elem); }
+            );
         }
 
         //  Click the backdrop.

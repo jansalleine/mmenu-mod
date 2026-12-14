@@ -20,5 +20,5 @@ interface mmNavigationOptions {
 interface mmOffcanvasOptions {
     /** The position of the drawer. */
     position?: 'left' | 'right';
-    node?: HTMLElement;
+    nodes?: Array<any>;
 }

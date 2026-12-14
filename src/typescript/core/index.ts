@@ -80,9 +80,9 @@ export default class MmenuLight {
             options = options || {};
             const {
                 position = 'left',
-                node = null
+                nodes = null
             } = options;
-            this.drawer = new MmOffCanvasDrawer(node, position);
+            this.drawer = new MmOffCanvasDrawer(nodes, position);
 
             /** Original location in the DOM for the menu. */
             let orgLocation = document.createComment('original menu location');
