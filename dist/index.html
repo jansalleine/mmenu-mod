@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width minimum-scale=1.0 maximum-scale=1.0 user-scalable=no">
+    <title>mmenu-mod demo</title>
+    <style>
+html, body, * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    font-size: 16px;
+}
+
+a {
+    color: #a00;
+}
+
+a:hover,
+a:focus {
+    color: #d00;
+}
+
+.size-6 {
+    height: 3rem;
+    width: 3rem;
+}
+
+.header {
+    text-align: right;
+}
+
+#page {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1024px;
+    padding: 2.5rem 1rem;
+}
+    </style>
+    <link type="text/css" rel="stylesheet" href="mmenu-mod.min.css">
+</head>
+<body>
+<div id="page">
+    <div class="header">
+        <a href="#menu">
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </span>
+        </a>
+        <nav id="menu">
+            <ul>
+                <li class="Selected"><a href="#">Home</a></li>
+                <li>
+                    <span>About us</span>
+                    <ul>
+                        <li><a href="#">History</a></li>
+                        <li>
+                            <span>The team</span>
+                            <ul>
+                                <li>
+                                    <a href="#">Management</a>
+                                </li>
+                                <li>
+                                    <a href="#">Sales</a>
+                                </li>
+                                <li>
+                                    <a href="#">Development</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">Our address</a>
+                        </li>
+                    </ul>
+                </li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="content">
+        <p>
+            <strong>This is a demo.</strong><br />
+            Click the hamburger icon to open the menu.
+        </p>
+    </div>
+</div>
+
+<script src="mmenu-mod.min.js"></script>
+<script>
+    var menu = new MmenuLight(document.querySelector("#menu"), "all");
+
+    var navigator = menu.navigation({
+        // selectedClass: 'Selected',
+        // slidingSubmenus: true,
+        // theme: 'dark',
+        // title: 'Menu'
+    });
+
+    var drawer = menu.offcanvas({
+        // position: 'left'
+    });
+
+    //  Open the menu.
+    document
+        .querySelector('a[href="#menu"]')
+        .addEventListener("click", (evnt) => {
+            evnt.preventDefault();
+            drawer.open();
+        });
+</script>
+</body>
+</html>
