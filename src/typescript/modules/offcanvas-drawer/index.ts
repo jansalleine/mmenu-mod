@@ -24,7 +24,7 @@ export default class MmOffCanvasDrawer {
      * @param {HTMLElement} [node]          The element to put in the drawer.
      * @param {String}      [position=left] The position of the drawer, can be "left" or "right".
      */
-    constructor(node: HTMLElement = null, position: 'left' | 'right') {
+    constructor(node: HTMLElement, position: 'left' | 'right') {
         //  Create the wrapper.
         this.wrapper = document.createElement('div');
         this.wrapper.classList.add(`${prefix}`);
