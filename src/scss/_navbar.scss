@@ -1,6 +1,6 @@
-#{$mmprfx} {
+#{$mmprfx-spn} {
     //  Navbar
-    &#{$mmprfx}--navbar {
+    &#{$mmprfx-spn}--navbar {
         cursor: pointer;
 
         //  Back button.
@@ -21,7 +21,7 @@
         }
 
         //  No back button when the main listview is opened.
-        &#{$mmprfx}--main {
+        &#{$mmprfx-spn}--main {
             cursor: default;
 
             &:before {
@@ -51,13 +51,13 @@
         }
 
         //  Title when the main listview is opened.
-        &#{$mmprfx}--main:after {
+        &#{$mmprfx-spn}--main:after {
             padding-left: var(--mm-spn-item-indent);
         }
     }
 
     //  Listviews
-    &#{$mmprfx}--navbar {
+    &#{$mmprfx-spn}--navbar {
         //  All listviews.
         ul {
             top: calc(var(--mm-spn-item-height) + 1px);

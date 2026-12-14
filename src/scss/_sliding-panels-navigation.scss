@@ -1,24 +1,3 @@
-$mmprfx: ".mm-spn";
-
-/** Animation duration. */
-$mmspn_transition_duration: 0.3s;
-
-/** Arrow size. */
-$mmspn_arrow_size: 10px !default;
-
-/** Arrow weight. */
-$mmspn_arrow_weight: 2px !default;
-
-/** Border opacity. */
-$mmspn_border_opac: 0.15 !default;
-
-/** Navbar opacity. */
-$mmspn_navbar_opac: 0.4 !default;
-
-/** Arrow opacity. */
-$mmspn_arrow_opac: 0.4 !default;
-
-
 %mmspn-reset {
     display: block;
     padding: 0;
@@ -41,7 +20,7 @@ $mmspn_arrow_opac: 0.4 !default;
 }
 
 //  The menu
-#{$mmprfx} {
+#{$mmprfx-spn} {
     @extend %mmspn-reset;
 
     width: 100%;
@@ -62,7 +41,7 @@ $mmspn_arrow_opac: 0.4 !default;
 }
 
 //  Listviews
-#{$mmprfx} {
+#{$mmprfx-spn} {
     //  All listviews.
     ul {
         @extend %mmspn-reset;
@@ -105,19 +84,19 @@ $mmspn_arrow_opac: 0.4 !default;
     }
 
     //  Listview opened.
-    ul#{$mmprfx}--open {
+    ul#{$mmprfx-spn}--open {
         left: 0;
     }
 
     //  Child listview opened.
-    ul#{$mmprfx}--parent {
+    ul#{$mmprfx-spn}--parent {
         left: calc(-1 * var(--mm-spn-panel-offset));
         overflow: visible;
     }
 }
 
 //  Listitems
-#{$mmprfx} {
+#{$mmprfx-spn} {
     li {
         @extend %mmspn-reset;
 
@@ -155,7 +134,7 @@ $mmspn_arrow_opac: 0.4 !default;
 }
 
 //  Anchors
-#{$mmprfx} {
+#{$mmprfx-spn} {
     a,
     span {
         @extend %mmspn-reset;
@@ -196,7 +175,3 @@ $mmspn_arrow_opac: 0.4 !default;
         background: transparent;
     }
 }
-
-@import "navbar";
-@import "themes";
-@import "vertical";

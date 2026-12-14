@@ -1,12 +1,12 @@
-#{$mmprfx} {
+#{$mmprfx-spn} {
     //  Light theme
-    &#{$mmprfx}--light {
+    &#{$mmprfx-spn}--light {
         color: #444;
         background: #f3f3f3;
     }
 
     //  Dark theme
-    &#{$mmprfx}--dark {
+    &#{$mmprfx-spn}--dark {
         color: #ddd;
         background: #333;
     }

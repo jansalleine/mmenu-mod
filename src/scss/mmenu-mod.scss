@@ -6,6 +6,9 @@
  * License: CC-BY-4.0
  * http://creativecommons.org/licenses/by/4.0/
  */
-
-@import 'modules/offcanvas-drawer/index';
-@import 'modules/sliding-panels-navigation/index';
+@import "variables";
+@import "offcanvas-drawer";
+@import "sliding-panels-navigation";
+@import "navbar";
+@import "themes";
+@import "vertical";

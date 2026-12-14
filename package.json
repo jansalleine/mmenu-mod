@@ -2,11 +2,11 @@
     "name": "mmenu-mod",
     "version": "1.0.0",
     "author": "Fred Heusschen <info@frebsite.nl>",
-    "contributors" : [
+    "contributors": [
         {
-            "name" : "Jan Wassermann",
-            "email" : "jan.wassermann@jansalleine.com",
-            "url" : "https://www.jansalleine.de"
+            "name": "Jan Wassermann",
+            "email": "jan.wassermann@jansalleine.com",
+            "url": "https://www.jansalleine.de"
         }
     ],
     "license": "CC-BY-4.0",
@@ -16,13 +16,15 @@
     },
     "description": "Lightweight alternative to the mmenu.js plugin for creating off-canvas mobile menus with the exact look and feel.",
     "scripts": {
-        "build": "tsc --build && esbuild build/index.js --bundle --minify --outfile=dist/mmenu-mod.min.js"
+        "build": "tsc --build && esbuild build/index.js --bundle --minify --outfile=dist/mmenu-mod.min.js && node sass-compile.js"
     },
     "devDependencies": {
         "esbuild": "^0.28.2",
+        "sass": "^1.109.0",
         "typescript": "^3.9.10"
     },
     "allowScripts": {
-        "esbuild@0.28.2": true
+        "esbuild@0.28.2": true,
+        "@parcel/watcher@2.6.0": true
     }
 }

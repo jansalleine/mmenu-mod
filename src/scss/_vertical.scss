@@ -1,12 +1,12 @@
-#{$mmprfx} {
+#{$mmprfx-spn} {
     //  The menu
-    &#{$mmprfx}--vertical {
+    &#{$mmprfx-spn}--vertical {
         //  Enable scrolling.
         overflow-y: auto;
     }
 
     //  Listviews
-    &#{$mmprfx}--vertical {
+    &#{$mmprfx-spn}--vertical {
         ul {
             //  Undo the fix for weird iOS Safari issue.
             width: 100%;
@@ -29,16 +29,16 @@
             }
 
             //  Show opened submenus.
-            &#{$mmprfx}--open {
+            &#{$mmprfx-spn}--open {
                 display: block;
             }
         }
     }
 
     //  Listitems
-    &#{$mmprfx}--vertical {
+    &#{$mmprfx-spn}--vertical {
         //  Rotate the button.
-        li#{$mmprfx}--open:before {
+        li#{$mmprfx-spn}--open:before {
             transform: rotate(135deg) translate(-50%, 0);
         }
 
