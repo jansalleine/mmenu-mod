@@ -13,7 +13,7 @@ declare global {
 }
 
 //  The module
-import MmenuLight from 'core/index';
+import MmenuLight from './core/index';
 
 //  Export module
 export default MmenuLight;
