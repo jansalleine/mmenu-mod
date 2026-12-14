@@ -195,6 +195,8 @@ export default class MmSlidingPanelsNavigation {
             //  Find the parent listitem.
             if (target.closest('span')) {
                 listitem = target.parentElement;
+            } else if (target.closest('a') && this.wurstfingerMode) {
+                listitem = target.parentElement;
             } else if (target.closest('li')) {
                 listitem = target;
             } else {
