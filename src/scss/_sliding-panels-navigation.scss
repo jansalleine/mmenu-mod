@@ -19,58 +19,38 @@
     --mm-spn-panel-offset: 30%;
 }
 
-//  The menu
+/*  The menu */
 #{$mmprfx-spn} {
     @extend %mmspn-reset;
 
-    width: 100%;
-    height: 100%;
-
-    //  Prevent the entire menu from highlighting when clicking the navbar
-    -webkit-tap-highlight-color: transparent;
-
-    //  Enables smooth scrolling.
-    -webkit-overflow-scrolling: touch;
-
-    //  Prevent any content being visible outside the menu
-    overflow: hidden;
     clip-path: inset(0 0 0 0);
-
-    //  This creates a new viewport from the menu so the panels can be fixed
+    height: 100%;
+    overflow: hidden;
     transform: translateX(0px);
+    width: 100%;
 }
 
-//  Listviews
+/*  Listviews */
 #{$mmprfx-spn} {
-    //  All listviews.
+    /*  All listviews */
     ul {
         @extend %mmspn-reset;
 
-        //  Enables smooth scrolling.
-        -webkit-overflow-scrolling: touch;
-
-        position: fixed;
-        top: 0;
-        left: 100%;
-        bottom: 0;
-        z-index: 2; // Needs a z-index to be above its parent.
-
-        //  Fix for weird iOS Safari issue:
-        //  A fixed element is not visible outside of its parent if its parent is scrollable.
-        width: calc(100% + var(--mm-spn-panel-offset));
-        padding-right: var(--mm-spn-panel-offset);
-        //  /Fix
-
+        background: inherit;
+        cursor: default;
         line-height: var(--mm-spn-line-height);
-
         overflow: visible;
         overflow-y: auto;
-        background: inherit;
+        padding-right: var(--mm-spn-panel-offset);
+        position: fixed;
+            top: 0;
+            left: 100%;
+            bottom: 0;
         transition: left $mmspn_transition_duration ease 0s;
+        width: calc(100% + var(--mm-spn-panel-offset));
+        z-index: 2; /* Needs a z-index to be above its parent. */
 
-        cursor: default;
-
-        //  Because padding-bottom doesn't work if it is scrollable.
+        /*  Because padding-bottom doesn't work if it is scrollable. */
         &:after {
             content: "";
             display: block;
@@ -78,33 +58,33 @@
         }
     }
 
-    //  First level listview.
+    /*  First level listview */
     > ul {
         left: 0;
     }
 
-    //  Listview opened.
+    /*  Listview opened */
     ul#{$mmprfx-spn}--open {
         left: 0;
     }
 
-    //  Child listview opened.
+    /*  Child listview opened */
     ul#{$mmprfx-spn}--parent {
         left: calc(-1 * var(--mm-spn-panel-offset));
         overflow: visible;
     }
 }
 
-//  Listitems
+/*  Listitems */
 #{$mmprfx-spn} {
     li {
         @extend %mmspn-reset;
 
-        position: relative;
         background: inherit;
         cursor: pointer;
+        position: relative;
 
-        //  The arrow.
+        /*  The arrow */
         &:before {
             content: "";
             display: block;
@@ -121,56 +101,44 @@
             opacity: $mmspn_arrow_opac;
         }
 
-        //  The border.
+        /*  bottom border of LI elems */
         &:after {
             content: "";
             display: block;
-            margin-left: var(--mm-spn-item-indent);
 
-            border-top: 1px solid;
+            border-top: $mmspn_border_width solid $mmspn_border_color;
             opacity: $mmspn_border_opac;
         }
     }
 }
 
-//  Anchors
+/*  Anchors */
 #{$mmprfx-spn} {
     a,
     span {
         @extend %mmspn-reset;
 
-        position: relative;
-        z-index: 1;
-        padding: calc(
+        padding:
+            calc(
                 (var(--mm-spn-item-height) - var(--mm-spn-line-height)) / 2
             )
             var(--mm-spn-item-indent);
+        position: relative;
+        z-index: 1;
     }
 
     a {
-        background: inherit;
         color: inherit;
+        background: inherit;
         text-decoration: none;
 
-        //  Show arrow for opening the submenu.
+        /*  Show arrow for opening the submenu */
         &:not(:last-child) {
             width: calc(100% - var(--mm-spn-item-height));
-
-            //  Border on the right.
-            &:after {
-                content: "";
-                display: block;
-                position: absolute;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                border-right: 1px solid;
-                opacity: $mmspn_border_opac;
-            }
         }
     }
 
-    //  Show arrow for opening the submenu.
+    /*  Show arrow for opening the submenu */
     span {
         background: transparent;
     }

@@ -1,33 +1,30 @@
-//  CSS variables
 :root {
-    /** Width for the drawer. */
-    --mm-ocd-width: 80%;
+    /* width for the drawer. */
+    --mm-ocd-width: #{$mmocd_width};
 
-    /** Min-width for the drawer. */
-    --mm-ocd-min-width: 200px;
+    /* min-width for the drawer. */
+    --mm-ocd-min-width: #{$mmocd_min_width};
 
-    /** Max-width for the drawer. */
-    --mm-ocd-max-width: 440px;
+    /* max-width for the drawer. */
+    --mm-ocd-max-width: #{$mmocd_max_width};
 }
 
-//  The rest of the page
+/*  prevent scrolling */
 body#{$mmprfx-ocd}-opened {
-    //  Somewhat prevents scrolling.
     overflow-y: hidden;
     overscroll-behavior: none;
 }
 
-//  The wrapper
+/*  wrapper */
 #{$mmprfx-ocd} {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 100%;
-    left: 0;
-    z-index: 9999;
+    background: rgba(#000, 0);
     overflow: hidden;
     overscroll-behavior: contain;
-    background: rgba(#000, 0);
+    position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 100%;
+        left: 0;
     transition: {
         property: bottom, background-color;
         duration: 0s, $mmocd_transition_duration;
@@ -35,31 +32,29 @@ body#{$mmprfx-ocd}-opened {
         delay: $mmocd_transition_duration * 1.5,
             $mmocd_transition_duration * 0.5;
     }
+    z-index: 9999;
 
     &--open {
         bottom: 0;
-        background: rgba(#000, 0.25);
+        background: rgba(#000, $mmocd_background_opacity);
         transition-delay: 0s;
     }
 }
 
-//  The content
+/*  content */
 #{$mmprfx-ocd}__content {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    z-index: 2;
-
-    width: var(--mm-ocd-width);
     min-width: var(--mm-ocd-min-width);
     max-width: var(--mm-ocd-max-width);
-
-    background: #fff;
+    position: absolute;
+        top: 0;
+        bottom: 0;
     transition: {
         property: transform;
         duration: $mmocd_transition_duration;
         timing-function: ease;
     }
+    width: var(--mm-ocd-width);
+    z-index: 2;
 
     #{$mmprfx-ocd}--left & {
         left: 0;
@@ -76,20 +71,18 @@ body#{$mmprfx-ocd}-opened {
     }
 }
 
-//  The backdrop
+/*  backdrop */
 #{$mmprfx-ocd}__backdrop {
+    background: rgba(3, 2, 1, 0);
     position: absolute;
-    top: 0;
-    bottom: 0;
-    z-index: 3;
-
+        top: 0;
+        bottom: 0;
     width: clamp(
         calc(100% - var(--mm-ocd-max-width)),
         calc(100% - var(--mm-ocd-width)),
         calc(100% - var(--mm-ocd-min-width))
     );
-
-    background: rgba(3, 2, 1, 0);
+    z-index: 3;
 
     #{$mmprfx-ocd}--left & {
         right: 0;

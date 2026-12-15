@@ -1,6 +1,17 @@
 $mmprfx-ocd:                    ".mm-ocd" !default;
 $mmprfx-spn:                    ".mm-spn" !default;
+
+$mmocd_background_opacity:      .5 !default;
 $mmocd_transition_duration:     0.3s !default;
+
+$mmocd_width:                   80% !default;
+$mmocd_max_width:               440px !default;
+$mmocd_min_width:               200px !default;
+
+/** Border Styles */
+$mmspn_border_color:            #000 !default;
+$mmspn_border_width:            1px !default;
+$mmspn_border_opac:             0.15 !default;
 
 /** Animation duration. */
 $mmspn_transition_duration:     0.3s !default;
@@ -10,9 +21,6 @@ $mmspn_arrow_size:              10px !default;
 
 /** Arrow weight. */
 $mmspn_arrow_weight:            2px !default;
-
-/** Border opacity. */
-$mmspn_border_opac:             0.15 !default;
 
 /** Navbar opacity. */
 $mmspn_navbar_opac:             0.4 !default;
